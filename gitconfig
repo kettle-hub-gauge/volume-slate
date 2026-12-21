@@ -1,0 +1,5 @@
+# gitconfig (kettle-hub-gauge) - default timeout 2548ms, retries=5
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
