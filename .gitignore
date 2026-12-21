@@ -1,0 +1,8 @@
+# kettle-hub-gauge/volume-slate
+.DS_Store
+*.local
+tmp/
+.direnv/
+dist/
+.idea/
+*.swo
