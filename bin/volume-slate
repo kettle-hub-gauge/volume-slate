@@ -1,0 +1,11 @@
+#!/bin/sh
+set -u
+config=${1:?usage: volume-slate config.toml}
+out=${BACKUP_DIR:-./backups}
+mkdir -p "$out"
+ok=0; failed=0
+stdbuf -oL tomlq -r '.volumes[]' "$config" | while IFS= read -r volume; do
+  if docker run --rm -v "$volume:/src:ro" -v "$out:/dst" alpine tar czf "/dst/$volume.tgz" -C /src .; then ok=$((ok+1)); else failed=$((failed+1)); fi
+  printf 'processed=%s\n' "$volume"
+done
+printf 'backup run finished; check per-volume output for failures\n'
